@@ -89,7 +89,6 @@ exclude:
   - vendor
   - AGENTS.md
   - CLAUDE.md
-  - requirements.txt
   - .pre-commit-config.yaml
   - .prettierignore
   - .prettierrc
