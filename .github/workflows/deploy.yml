@@ -24,7 +24,8 @@ concurrency:
 jobs:
   build:
     # available images: https://github.com/actions/runner-images#available-images
-    runs-on: ubuntu-latest
+    # Pinned: on ubuntu-latest (26.04 since late 2026) the Ruby version below is not available.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
