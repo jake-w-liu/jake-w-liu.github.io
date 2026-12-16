@@ -31,35 +31,35 @@ purgecss -c purgecss.config.js
 - **Jekyll 4.x** static site generator with Liquid templates and SCSS
 - **Ruby 3.3.5** runtime; dependencies in `Gemfile`
 - **Node.js** used only for Prettier formatting (see `package.json`)
-- **Python 3** used only for Jupyter notebook conversion via `nbconvert`
+- **Python 3** used only for the helper scripts in `bin/` (for example `find_pubs.py`)
 
 ### Key Directories
 
 - `_config.yml` — Master site configuration (theme, plugins, CDN libraries with SRI hashes, Jekyll Scholar settings)
 - `_bibliography/` — BibTeX files (`papers.bib`) processed by Jekyll Scholar for publications page
-- `_pages/` — Static pages (about, publications, courses, projects, etc.)
-- `_posts/` — Blog posts
-- `_courses/`, `_books/`, `_news/` — Collection content types
+- `_pages/` — Static pages (about, publications, courses, cv, lab, repositories)
+- `_courses/` — Course and talk pages (the only collection)
 - `_layouts/` — Page templates (Liquid); `default.liquid` is the base layout
 - `_includes/` — Reusable template components
 - `_sass/` — SCSS stylesheets
 - `_plugins/` — Custom Jekyll plugins
 - `_data/` — YAML data files for site metadata
-- `assets/` — Static assets (CSS, JS, images, PDFs, Jupyter notebooks, fonts)
+- `assets/` — Static assets (CSS, JS, images, PDFs, fonts)
 
 ### Key Integrations
 
-- **Jekyll Scholar** — Parses BibTeX in `_bibliography/` for publication listings with Altmetric/Dimensions badges
+- **Jekyll Scholar** — Parses BibTeX in `_bibliography/` for publication listings (Altmetric/Dimensions badges are off in `_config.yml`)
 - **ImageMagick** — Auto-generates responsive WebP images at 480/800/1400px widths
-- **MathJax** — LaTeX math rendering in posts/pages
+- **MathJax** — LaTeX math rendering, off by default (`enable_math` in `_config.yml`)
+- **jQuery** — The only script loaded from a CDN; its version is written directly in the url in `_config.yml`
 - **Dark mode** — Full theme switching support
 
 ## CI/CD
 
 GitHub Actions workflows in `.github/workflows/`:
-- `deploy.yml` — Main deployment: builds with Jekyll, purges CSS, deploys to `gh-pages` branch
-- `prettier.yml` — Checks formatting on PRs
-- `broken-links.yml` — Lychee link checker
+- `deploy.yml` — Main deployment on every push to `main`: builds with Jekyll, purges CSS, deploys with GitHub Pages Actions
+- `prettier.yml` — Checks formatting on pushes and PRs
+- `broken-links-site.yml` — Lychee link checker, runs after each deployment
 - `axe.yml` — Accessibility testing (manual trigger)
 
 ## Code Style

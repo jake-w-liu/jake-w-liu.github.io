@@ -1,9 +1,6 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#113285"
-
-"PhysRev":
-  url: https://journals.aps.org/
-
-"Vision":
-  color: "#1B813E"
+# Optional styling for the venue badges on the publications page.
+# The key is the abbr field of an entry in _bibliography/papers.bib, for example:
+#
+# "Journal":
+#   url: https://example.org/
+#   color: "#113285"
