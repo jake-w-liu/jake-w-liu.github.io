@@ -168,6 +168,9 @@ ul.task-list input[type="checkbox"] {
 
 .card {
   background-color: var(--global-card-bg-color);
+  // Bootstrap's own card border is a fixed dark colour that disappears on the
+  // dark theme, so every card takes the divider colour of the current theme.
+  border: 1px solid var(--global-divider-color);
 
   .card-img {
     width: 100%;
@@ -520,7 +523,7 @@ footer.sticky-bottom {
 
 .repo-card {
   border: 1px solid var(--global-divider-color);
-  border-radius: 6px;
+  border-radius: 0.25rem;
   padding: 16px;
   height: 150px;
   display: flex;
@@ -587,6 +590,10 @@ footer.sticky-bottom {
     text-decoration: none;
 
     &:hover {
+      .card {
+        border-color: var(--global-theme-color);
+      }
+
       .card-title {
         color: var(--global-theme-color);
       }
@@ -594,6 +601,8 @@ footer.sticky-bottom {
   }
 
   .card {
+    transition: border-color 0.2s;
+
     img {
       width: 100%;
     }
@@ -603,14 +612,25 @@ footer.sticky-bottom {
     padding-bottom: 1rem;
   }
 
-  h2.category {
-    color: var(--global-heading-muted-color);
-    border-bottom: 1px solid var(--global-divider-color);
-    padding-top: 0.5rem;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    text-align: right;
+  // Card titles are h2 in the markup. At the default h2 size a long word
+  // such as "Electromagnetic" breaks in the middle on a three-column card.
+  .card-title {
+    font-size: 1.25rem;
+    overflow-wrap: break-word;
   }
+}
+
+// Group headings: the year above each group of publications and the category
+// above each group of courses share one look.
+
+.publications h2.bibliography,
+.courses h2.category {
+  color: var(--global-heading-muted-color);
+  border-top: 1px solid var(--global-divider-color);
+  padding-top: 1rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  text-align: right;
 }
 
 // Publications
@@ -632,14 +652,6 @@ footer.sticky-bottom {
     span {
       font-size: 1.5rem;
     }
-  }
-
-  h2.bibliography {
-    color: var(--global-heading-muted-color);
-    border-top: 1px solid var(--global-divider-color);
-    padding-top: 1rem;
-    margin-top: 2rem;
-    text-align: right;
   }
 
   ol.bibliography {
