@@ -195,22 +195,29 @@ CANONICAL_TITLE_TERMS = {
         "CPU",
         "DFT",
         "DOI",
+        "EFIE",
         "EVM",
         "FDTD",
         "FFT",
+        "Fourier",
         "GPU",
         "GTD",
         "ICCEM",
         "IEEE",
         "Julia",
         "Kouyoumjian",
+        "Kronecker",
         "MATLAB",
+        "MoM",
+        "Morpho",
         "Pathak",
         "PEC",
         "PSTD",
         "RF",
         "RFIT",
         "SPIE",
+        "TE",
+        "TM",
         "URSI",
         "UTD",
         "UTDKernels.jl",
@@ -429,13 +436,16 @@ def detect_abbr_from_type(entry_type):
     return "Journal"
 
 
-def title_word_needs_preserving(word):
-    """Return True for code names and BibTeX-sensitive terms."""
+def title_word_needs_preserving(word, keep_acronyms=False):
+    """Return True for code names, acronyms and BibTeX-sensitive terms."""
     if not word:
         return False
     if re.search(r"[\d+#.]", word):
         return True
     if len(word) == 1 and word.isupper():
+        return True
+    if keep_acronyms and len(word) > 1 and word.isalpha() and word.isupper():
+        # An all-caps word in a mixed-case title is an acronym such as TM or RCS.
         return True
     return any(c.isupper() for c in word[1:]) and any(c.islower() for c in word)
 
@@ -455,7 +465,7 @@ def capitalize_first_letter(word):
     return "".join(chars)
 
 
-def sentence_case_token(token, capitalize):
+def sentence_case_token(token, capitalize, keep_acronyms=False):
     """Sentence-case one token, preserving acronyms and mixed-case code names."""
     canonical = canonical_title_term(token)
     if canonical:
@@ -470,7 +480,7 @@ def sentence_case_token(token, capitalize):
         canonical = canonical_title_term(part)
         if canonical:
             formatted.append(canonical)
-        elif title_word_needs_preserving(part):
+        elif title_word_needs_preserving(part, keep_acronyms):
             formatted.append(part)
         elif should_cap:
             formatted.append(capitalize_first_letter(part))
@@ -501,6 +511,8 @@ def sentence_case_title(title):
     """Use sentence case for titles, capitalizing the start and after colons."""
     result = []
     capitalize = True
+    # A title written entirely in capitals carries no acronym information.
+    keep_acronyms = any(c.islower() for c in title)
     i = 0
 
     while i < len(title):
@@ -516,7 +528,7 @@ def sentence_case_title(title):
         word_match = re.match(r"[A-Za-z0-9+#.]+(?:-[A-Za-z0-9+#.]+)*", title[i:])
         if word_match:
             token = word_match.group(0)
-            result.append(sentence_case_token(token, capitalize))
+            result.append(sentence_case_token(token, capitalize, keep_acronyms))
             capitalize = False
             i += len(token)
             continue
